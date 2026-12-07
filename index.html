@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pārzīmē</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rāms, praktisks darbarīks rokām ar zīmuli
+   IDEA: gaismas galds / pauspapīrs, uz kura pārvelk līnijas
+   PICTURE: pati bilde, kas peld virs papīra; veidņu režģis kā skiču burtnīca
+   COLOUR and TYPE: papīrbalts, grafīts, zilā zīmuļa akcents; Caveat virsrakstam, Rubik saskarnei
+   LAYOUT: bibliotēka viena kolonna; zīmēšanas skats pilnekrāna ar apakšējo paneli */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#131417);--ink:light-dark(#17181b,#ecebe6);--mute:light-dark(#5d6068,#9ea1a8);--line:light-dark(#e2dfd8,#2a2c31);--card:light-dark(#fff,#1c1e22);--acc:light-dark(#2457f5,#7f9cff);--accInk:light-dark(#fff,#0d1020)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,label.btn{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,label.btn:focus-within,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#lib{max-width:760px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+.hd h1{font:700 52px/1.05 Caveat,cursive;margin:4px 0 2px}
+.hd p{margin:0 0 18px;color:var(--mute)}
+.up{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:26px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-weight:500;text-align:center}
+.btn.pri{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.btn input{position:absolute;opacity:0;width:1px;height:1px}
+.btn svg{width:22px;height:22px;flex:none}
+h2{font:600 17px/1.3 Rubik,sans-serif;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tpl{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px 8px;border-radius:14px;border:1.5px solid var(--line);background:var(--card)}
+.tpl svg{width:100%;aspect-ratio:1;color:var(--ink)}
+.tpl span{font-size:14px;color:var(--mute)}
+.tpl:active{border-color:var(--acc)}
+details{margin-top:26px;border-top:1.5px solid var(--line);padding-top:14px}
+summary{font-weight:600;cursor:pointer;min-height:44px;display:flex;align-items:center}
+details h3{font-size:15px;margin:12px 0 4px}
+details ol{margin:0;padding-left:22px;color:var(--mute)}
+details li{margin:4px 0}
+.small{font-size:14px;color:var(--mute);margin-top:12px}
+</style>
+<section id="lib" class="scr">
+  <header class="hd">
+    <h1>Pārzīmē</h1>
+    <p>Izvēlies bildi un pārvelc to uz papīra ar kameras vai gaismas galda palīdzību.</p>
+  </header>
+  <div class="up">
+    <label class="btn pri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg>Augšupielādēt bildi<input type="file" id="fUp" accept="image/*"></label>
+    <label class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Nofotografēt<input type="file" id="fCam" accept="image/*" capture="environment"></label>
+  </div>
+  <h2>Sagataves</h2>
+  <div class="grid" id="tpls"></div>
+  <details>
+    <summary>Kā lietot</summary>
+    <h3>Ar kameru</h3>
+    <ol>
+      <li>Novieto telefonu 20 līdz 30 cm virs papīra (piem., uz glāzes vai grāmatu kaudzes), kamera skatās uz leju.</li>
+      <li>Ar diviem pirkstiem pielāgo bildes izmēru un pagriezienu, tad spied "Bloķēt".</li>
+      <li>Skaties ekrānā un vilc līnijas uz papīra, sekojot bildei.</li>
+    </ol>
+    <h3>Gaismas galds</h3>
+    <ol>
+      <li>Ieslēdz maksimālo ekrāna spilgtumu.</li>
+      <li>Nobloķē bildi, uzliec plānu papīru uz ekrāna un pārvelc līnijas, kas spīd cauri.</li>
+      <li>Zīmē ar mīkstu zīmuli un vieglu spiedienu, lai nesaskrāpētu ekrānu.</li>
+    </ol>
+    <p class="small">Claude lietotnē lapām kamera nav atļauta, tur strādā gaismas galda režīms. Kameras režīmam atver šo failu parastā pārlūkā no https adreses.</p>
+  </details>
+</section>
+
+<style>
+#edit{min-height:100%;display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));max-width:760px;margin:0 auto}
+.ebar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.back{min-height:44px;padding:0 12px;border-radius:12px;border:0;background:transparent;font-weight:500;display:flex;align-items:center;gap:6px}
+.back svg{width:20px;height:20px}
+.pvbox{flex:1;min-height:260px;display:flex;align-items:center;justify-content:center;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:10px;position:relative}
+#pv{max-width:100%;max-height:52vh;display:block}
+#busy{position:absolute;right:12px;top:10px;font-size:13px;color:#5d6068}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--line);border-radius:12px;padding:3px;gap:3px;margin:14px 0 6px}
+.seg button{min-height:42px;border:0;border-radius:10px;background:transparent;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px #0002}
+.rng{display:grid;grid-template-columns:7.5em 1fr;align-items:center;gap:10px;min-height:44px}
+.rng span{font-size:15px;color:var(--mute)}
+input[type=range]{width:100%;height:32px;accent-color:var(--acc)}
+#go{margin-top:12px;width:100%}
+</style>
+<section id="edit" class="scr" hidden>
+  <div class="ebar">
+    <button class="back" id="eBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Bildes</button>
+    <strong>Pārveidot par skici</strong>
+  </div>
+  <div class="pvbox"><canvas id="pv"></canvas><span id="busy" hidden>Apstrādā…</span></div>
+  <div class="seg" id="sty">
+    <button data-s="lines" aria-pressed="true">Līnijas</button>
+    <button data-s="pencil" aria-pressed="false">Zīmulis</button>
+    <button data-s="photo" aria-pressed="false">Oriģināls</button>
+  </div>
+  <div id="sliders">
+    <label class="rng"><span>Detaļas</span><input type="range" id="rDet" min="1" max="10" value="6"></label>
+    <label class="rng"><span>Līniju biezums</span><input type="range" id="rTh" min="1" max="5" value="2"></label>
+  </div>
+  <button class="btn pri" id="go">Sākt pārzīmēt</button>
+</section>
+
+<style>
+#trace{position:fixed;inset:0;background:#000;overflow:hidden;color:#fff}
+#stage{position:absolute;inset:0;background:#000}
+#trace.lb #stage{background:#fff}
+#vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#trace.lb #vid{display:none}
+#gridL{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(#2457f566 1px,transparent 1px),linear-gradient(90deg,#2457f566 1px,transparent 1px);background-size:48px 48px}
+#ov{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
+#gest{position:absolute;inset:0;touch-action:none}
+.glass{background:rgba(18,19,22,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.tbar{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 10px max(10px,env(safe-area-inset-left));pointer-events:none}
+.tbar>*{pointer-events:auto}
+.tbar .back{background:rgba(18,19,22,.8);color:#fff}
+.mseg{display:flex;border-radius:12px;padding:3px;gap:3px}
+.mseg button{min-height:40px;padding:0 12px;border:0;border-radius:9px;background:transparent;color:#fff;font-weight:500;font-size:15px}
+.mseg button[aria-pressed=true]{background:#fff;color:#111}
+.panel{position:absolute;left:0;right:0;bottom:0;padding:12px max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));border-radius:18px 18px 0 0}
+.panel .rng{grid-template-columns:6.5em 1fr 3em;max-width:640px;margin:0 auto}
+.panel .rng span{color:#c9cbd1}
+.panel output{text-align:right;font-variant-numeric:tabular-nums;color:#c9cbd1;font-size:15px}
+.tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:640px;margin:6px auto 0}
+.tools button{min-height:56px;border:0;border-radius:12px;background:#ffffff14;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;padding:4px 2px}
+.tools button[aria-pressed=true]{background:#fff;color:#111}
+.tools svg{width:22px;height:22px}
+#sw{width:20px;height:20px;border-radius:50%;border:2px solid #fff}
+#trace.locked .tbar,#trace.locked .tools>:not(#bLock){display:none}
+#trace.locked .tools{grid-template-columns:1fr}
+#note{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,420px);padding:20px;border-radius:18px;color:#fff}
+#note h3{margin:0 0 6px;font-size:18px}
+#note p{margin:0 0 14px;color:#d5d7dc;font-size:15px}
+#note .row{display:grid;gap:8px}
+#note .btn{background:#ffffff18;border-color:#ffffff30;color:#fff}
+#note .btn.pri{background:#fff;color:#111;border-color:#fff}
+#tip{position:absolute;left:50%;top:84px;transform:translateX(-50%);padding:10px 14px;border-radius:12px;font-size:14px;width:max-content;max-width:90vw;text-align:center;transition:opacity .4s}
+</style>
+<section id="trace" class="scr" hidden>
+  <div id="stage">
+    <video id="vid" playsinline muted autoplay></video>
+    <div id="gridL" hidden></div>
+    <canvas id="ov"></canvas>
+    <div id="gest"></div>
+  </div>
+  <div class="tbar">
+    <button class="back" id="tBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Atpakaļ</button>
+    <div class="mseg glass" id="mode">
+      <button data-m="cam" aria-pressed="true">Kamera</button>
+      <button data-m="lb" aria-pressed="false">Gaismas galds</button>
+    </div>
+  </div>
+  <div id="tip" class="glass" hidden>Velc ar vienu pirkstu, savelc un pagriez ar diviem</div>
+  <div id="note" class="glass" hidden>
+    <h3>Kamera šeit nav pieejama</h3>
+    <p id="noteTx">Claude lietotnē lapām nav atļauts izmantot kameru. Atver šo failu parastā pārlūkā no https adreses, vai arī zīmē ar gaismas galdu: uzliec papīru uz ekrāna un pārvelc.</p>
+    <div class="row">
+      <button class="btn pri" id="toLb">Izmantot gaismas galdu</button>
+      <button class="btn" id="retry">Mēģināt vēlreiz</button>
+    </div>
+  </div>
+  <div class="panel glass">
+    <label class="rng"><span>Redzamība</span><input type="range" id="rOp" min="5" max="100" value="50"><output id="oOp">50%</output></label>
+    <div class="tools">
+      <button id="bLock" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path id="shackle" d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="lockTx">Bloķēt</span></button>
+      <button id="bFlip" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M9 7L4 17h5zM15 7l5 10h-5z"/></svg>Spoguļot</button>
+      <button id="bGrid" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16"/></svg>Režģis</button>
+      <button id="bCol"><span id="sw"></span><span id="colTx">Melna</span></button>
+      <button id="bFit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="2.5"/></svg>Centrēt</button>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const scrs = ['lib','edit','trace'];
+const show = id => scrs.forEach(s => $('#'+s).hidden = s !== id);
+
+/* ---------- Sagataves (oriģināli līniju zīmējumi, 200x200) ---------- */
+const rep = (n, deg, cx, cy, inner) => Array.from({length:n}, (_, i) => `<g transform="rotate(${i*deg} ${cx} ${cy})">${inner}</g>`).join('');
+const mirror = s => s + `<g transform="matrix(-1 0 0 1 200 0)">${s}</g>`;
+const TPL = [
+  ['Zieds', `<circle cx="100" cy="80" r="14"/>${rep(5,72,100,80,'<ellipse cx="100" cy="47" rx="13" ry="20"/>')}<path d="M100 114C98 140 102 165 100 190"/><path d="M100 150C120 135 140 138 148 128C140 150 120 158 100 150Z"/><path d="M100 165C80 150 60 153 52 143C60 165 80 173 100 165Z"/>`],
+  ['Māja', `<path d="M40 100L100 50L160 100"/><path d="M52 90V170H148V90"/><path d="M88 170V128H112V170"/><circle cx="107" cy="150" r="2"/><rect x="62" y="108" width="22" height="22"/><path d="M73 108V130M62 119H84"/><rect x="116" y="108" width="22" height="22"/><path d="M127 108V130M116 119H138"/><path d="M128 73V52H142V85"/><path d="M135 44c-8-6 6-12-2-18c-8-6 6-12-2-18"/><path d="M20 170H180"/>`],
+  ['Kaķis', `<path d="M70 70L66 38L88 56Q100 52 112 56L134 38L130 70Q136 98 100 104Q64 98 70 70Z"/><ellipse cx="88" cy="76" rx="4" ry="6"/><ellipse cx="112" cy="76" rx="4" ry="6"/><path d="M96 88H104L100 93Z"/><path d="M100 93q-4 6-10 4M100 93q4 6 10 4"/><path d="M80 90L56 86M80 94L58 98M120 90L144 86M120 94L142 98"/><path d="M78 101C60 125 58 160 66 182H134C142 160 140 125 122 101"/><path d="M134 178C165 178 170 150 156 136"/><path d="M86 182V166M114 182V166"/>`],
+  ['Tauriņš', `<ellipse cx="100" cy="105" rx="5" ry="42"/><circle cx="100" cy="57" r="7"/>${mirror('<path d="M103 52Q112 32 122 30"/><path d="M106 90C120 50 170 40 176 64C182 92 140 104 106 104Z"/><path d="M106 110C140 108 166 124 156 150C146 170 116 156 106 122Z"/><circle cx="150" cy="72" r="8"/><circle cx="136" cy="134" r="6"/>')}`],
+  ['Kalni', `<circle cx="150" cy="48" r="16"/><path d="M10 150L65 70L95 110L125 60L190 150"/><path d="M53 88L59 94L65 87L71 94L78 88"/><path d="M112 82L118 89L125 81L132 89L141 82"/><path d="M10 150H190M40 165H90M110 165H170M60 178H140"/><path d="M30 45q6-6 12 0q6-6 12 0M62 28q5-5 10 0q5-5 10 0"/>`],
+  ['Krūze', `<path d="M50 80V160Q50 175 65 175H125Q140 175 140 160V80Z"/><path d="M140 95Q172 95 172 120Q172 145 140 145"/><path d="M140 108Q158 108 158 120Q158 132 140 132"/><path d="M75 65c-8-10 8-16 0-26M95 65c-8-10 8-16 0-26M115 65c-8-10 8-16 0-26"/><path d="M30 184H160"/><path d="M95 135C80 122 80 108 95 112C110 108 110 122 95 135Z"/>`],
+  ['Sēne', `<path d="M30 105C30 50 170 50 170 105Q100 118 30 105Z"/><path d="M78 110C74 140 70 165 72 180H128C130 165 126 140 122 110"/><circle cx="70" cy="82" r="9"/><circle cx="108" cy="70" r="11"/><circle cx="142" cy="90" r="8"/><circle cx="98" cy="96" r="5"/><path d="M20 180H180M40 180l6-14l4 14M150 180l5-16l5 16"/>`],
+  ['Zivs', `<path d="M30 100C60 55 130 55 155 100C130 145 60 145 30 100Z"/><path d="M155 100L185 72L180 100L185 128Z"/><circle cx="60" cy="92" r="6"/><path d="M82 76Q92 100 82 124"/><path d="M100 62Q112 45 128 70"/><path d="M100 88q8 8 0 16M115 84q8 10 0 22M130 90q6 6 0 14"/><circle cx="20" cy="70" r="4"/><circle cx="14" cy="52" r="3"/><circle cx="24" cy="36" r="5"/>`],
+  ['Lapa', `<path d="M40 165C30 100 80 40 165 35C165 110 110 165 40 165Z"/><path d="M25 180L40 165Q95 105 160 40"/><path d="M68 135L58 112M68 135L96 142M97 104L88 78M97 104L126 110M128 72L124 52M128 72L150 76"/>`],
+  ['Mašīna', `<path d="M38 135H20V115Q20 105 32 103L60 100L80 75Q85 70 95 70H135Q145 70 152 78L168 100Q182 102 182 115V135H162M128 135H72"/><circle cx="55" cy="138" r="17"/><circle cx="55" cy="138" r="6"/><circle cx="145" cy="138" r="17"/><circle cx="145" cy="138" r="6"/><path d="M86 98L96 80H116V98ZM124 98V80H138Q142 80 146 86L154 98Z"/><path d="M120 102V128M172 110h8"/>`],
+  ['Koks', `<path d="M90 185C92 160 92 140 88 122M110 185C108 160 108 140 112 122"/><path d="M88 125C55 132 35 110 48 90C35 70 55 45 80 52C88 28 118 28 126 50C150 42 170 65 158 88C172 108 150 132 120 124C112 130 96 132 88 125Z"/><path d="M95 150L82 136M105 145L118 132"/><path d="M50 185H150"/><circle cx="75" cy="90" r="5"/><circle cx="115" cy="74" r="5"/><circle cx="135" cy="100" r="5"/>`],
+  ['Mandala', `<circle cx="100" cy="100" r="10"/><circle cx="100" cy="100" r="30"/><circle cx="100" cy="100" r="84"/>${rep(8,45,100,100,'<path d="M100 70C88 55 92 35 100 22C108 35 112 55 100 70Z"/>')}${rep(8,45,100,100,'<circle cx="100" cy="36" r="5" transform="rotate(22.5 100 100)"/>')}${rep(16,22.5,100,100,'<path d="M100 16V24"/>')}`]
+];
+const svgStr = (inner, col, size) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"${size ? ` width="${size}" height="${size}"` : ''} fill="none" stroke="${col}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
+$('#tpls').innerHTML = TPL.map((t, i) => `<button class="tpl" data-i="${i}">${svgStr(t[1], 'currentColor')}<span>${t[0]}</span></button>`).join('');
+
+/* ---------- Attēla stāvoklis ---------- */
+let cur = null;        // {kind:'alpha'|'photo', w, h, a?, cv?}
+let src = null;        // augšupielādētā bilde: {w,h,g,cv}
+let fromPhoto = false;
+let style = 'lines';
+const COLS = [['Melna','#111111'],['Sarkana','#e0242b'],['Zila','#1f5bff'],['Zaļa','#0f9d58'],['Balta','#ffffff']];
+let colI = 0;
+
+function render(cv, color){
+  if(!cur) return;
+  cv.width = cur.w; cv.height = cur.h;
+  const ctx = cv.getContext('2d');
+  if(cur.kind === 'photo'){ ctx.drawImage(cur.cv, 0, 0); return; }
+  const id = ctx.createImageData(cur.w, cur.h), d = id.data, a = cur.a;
+  const r = parseInt(color.slice(1,3),16), g = parseInt(color.slice(3,5),16), b = parseInt(color.slice(5,7),16);
+  for(let i = 0, j = 0; i < a.length; i++, j += 4){ d[j]=r; d[j+1]=g; d[j+2]=b; d[j+3]=a[i]; }
+  ctx.putImageData(id, 0, 0);
+}
+
+function loadTemplate(i){
+  const S = 1000;
+  const url = URL.createObjectURL(new Blob([svgStr(TPL[i][1], '#000', S)], {type:'image/svg+xml'}));
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement('canvas'); c.width = c.height = S;
+    const x = c.getContext('2d'); x.drawImage(img, 0, 0, S, S);
+    const d = x.getImageData(0, 0, S, S).data, a = new Uint8ClampedArray(S*S);
+    for(let k = 0; k < a.length; k++) a[k] = d[k*4+3];
+    URL.revokeObjectURL(url);
+    cur = {kind:'alpha', w:S, h:S, a}; fromPhoto = false;
+    openTrace();
+  };
+  img.src = url;
+}
+$('#tpls').addEventListener('click', e => { const b = e.target.closest('.tpl'); if(b) loadTemplate(+b.dataset.i); });
+
+/* ---------- Foto pārveidošana skicē ---------- */
+function boxBlur(s, w, h, r){
+  if(r < 1) return s;
+  const t = new Float32Array(w*h), o = new Float32Array(w*h), d = 2*r+1;
+  for(let y = 0; y < h; y++){
+    const b = y*w; let sum = 0;
+    for(let i = -r; i <= r; i++) sum += s[b + Math.min(w-1, Math.max(0, i))];
+    for(let x = 0; x < w; x++){ t[b+x] = sum/d; sum += s[b + Math.min(w-1, x+r+1)] - s[b + Math.max(0, x-r)]; }
+  }
+  for(let x = 0; x < w; x++){
+    let sum = 0;
+    for(let i = -r; i <= r; i++) sum += t[Math.min(h-1, Math.max(0, i))*w + x];
+    for(let y = 0; y < h; y++){ o[y*w+x] = sum/d; sum += t[Math.min(h-1, y+r+1)*w + x] - t[Math.max(0, y-r)*w + x]; }
+  }
+  return o;
+}
+function gauss(s, w, h, sig){
+  const r = Math.round((Math.sqrt(4*sig*sig + 1) - 1) / 2);
+  return boxBlur(boxBlur(boxBlur(s, w, h, r), w, h, r), w, h, r);
+}
+function processPhoto(){
+  if(!src) return;
+  const {w, h, g} = src, f = Math.max(w, h) / 1000;
+  const det = +$('#rDet').value, th = +$('#rTh').value;
+  if(style === 'photo'){ cur = {kind:'photo', w, h, cv:src.cv}; }
+  else {
+    const a = new Uint8ClampedArray(w*h);
+    if(style === 'lines'){
+      const b1 = gauss(g, w, h, 1*f), b2 = gauss(g, w, h, (1.6 + th*0.9)*f);
+      const t = 2 + (10-det)*1.4;
+      for(let i = 0; i < a.length; i++){ const v = b2[i] - b1[i] - t; a[i] = v > 0 ? v*22 : 0; }
+    } else {
+      const b = gauss(g, w, h, (1 + th*2)*f), k = 0.6 + det*0.25;
+      for(let i = 0; i < a.length; i++){ const dodge = Math.min(255, g[i]*255/(b[i]+1)); const v = (255-dodge)*k; a[i] = v < 10 ? 0 : v; }
+    }
+    cur = {kind:'alpha', w, h, a};
+  }
+  render($('#pv'), '#111111');
+}
+let tmr = 0;
+function reprocess(){ $('#busy').hidden = false; clearTimeout(tmr); tmr = setTimeout(() => { processPhoto(); $('#busy').hidden = true; }, 60); }
+
+function onFile(e){
+  const file = e.target.files && e.target.files[0]; e.target.value = '';
+  if(!file) return;
+  const url = URL.createObjectURL(file), img = new Image();
+  img.onload = () => {
+    const M = 1200, sc = Math.min(1, M / Math.max(img.naturalWidth, img.naturalHeight));
+    const w = Math.max(1, Math.round(img.naturalWidth*sc)), h = Math.max(1, Math.round(img.naturalHeight*sc));
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    const x = cv.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.drawImage(img, 0, 0, w, h);
+    const d = x.getImageData(0, 0, w, h).data, g = new Float32Array(w*h);
+    for(let i = 0; i < g.length; i++) g[i] = 0.299*d[i*4] + 0.587*d[i*4+1] + 0.114*d[i*4+2];
+    URL.revokeObjectURL(url);
+    src = {w, h, g, cv}; fromPhoto = true;
+    show('edit'); reprocess();
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); showToastLib('Šo failu neizdevās atvērt. Mēģini JPG vai PNG.'); };
+  img.src = url;
+}
+function showToastLib(msg){ const p = document.querySelector('.hd p'); const old = p.textContent; p.textContent = msg; setTimeout(() => p.textContent = old, 3500); }
+$('#fUp').addEventListener('change', onFile);
+$('#fCam').addEventListener('change', onFile);
+$('#sty').addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  style = b.dataset.s;
+  $('#sty').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  $('#sliders').hidden = style === 'photo';
+  reprocess();
+});
+$('#rDet').addEventListener('input', reprocess);
+$('#rTh').addEventListener('input', reprocess);
+$('#eBack').addEventListener('click', () => show('lib'));
+$('#go').addEventListener('click', () => { if(cur) openTrace(); });
+
+/* ---------- Pārzīmēšanas skats ---------- */
+const tr = $('#trace'), ov = $('#ov'), vid = $('#vid'), gest = $('#gest');
+let mode = 'cam', stream = null, wake = null, locked = false, tipShown = false;
+const op = {cam:50, lb:100};
+const T = {x:0, y:0, s:1, r:0, f:1};
+
+function applyT(){ ov.style.transform = `translate(${T.x}px,${T.y}px) rotate(${T.r}rad) scale(${T.s*T.f},${T.s}) translate(-50%,-50%)`; }
+function fit(){
+  const W = innerWidth, H = innerHeight;
+  T.s = Math.min(W*0.86/cur.w, H*0.6/cur.h); T.x = W/2; T.y = H*0.45; T.r = 0;
+  applyT();
+}
+function paintOv(){ render(ov, cur.kind === 'photo' ? '#000000' : COLS[colI][1]); }
+function setOp(v){ op[mode] = v; $('#rOp').value = v; $('#oOp').textContent = v + '%'; ov.style.opacity = v/100; }
+
+async function startCam(){
+  if(stream) return;
+  $('#note').hidden = true;
+  try{
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('none');
+    stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}, width:{ideal:1920}, height:{ideal:1080}}, audio:false});
+    if(mode !== 'cam' || tr.hidden){ stopCam(); return; }
+    vid.srcObject = stream; await vid.play().catch(() => {});
+  }catch(err){
+    stream = null;
+    $('#noteTx').textContent = (err && err.name === 'NotAllowedError' && !inFrame())
+      ? 'Kamerai nav dota atļauja. Atļauj kameru pārlūka iestatījumos un mēģini vēlreiz, vai izmanto gaismas galdu.'
+      : 'Claude lietotnē lapām nav atļauts izmantot kameru. Atver šo failu parastā pārlūkā no https adreses, vai arī zīmē ar gaismas galdu: uzliec papīru uz ekrāna un pārvelc.';
+    if(mode === 'cam' && !tr.hidden) $('#note').hidden = false;
+  }
+}
+function inFrame(){ try{ return window.self !== window.top; }catch(e){ return true; } }
+function stopCam(){ if(stream){ stream.getTracks().forEach(t => t.stop()); stream = null; } vid.srcObject = null; }
+async function keepAwake(){ try{ if('wakeLock' in navigator && !wake) wake = await navigator.wakeLock.request('screen'); if(wake) wake.addEventListener('release', () => wake = null); }catch(e){ wake = null; } }
+function releaseAwake(){ try{ wake && wake.release(); }catch(e){} wake = null; }
+
+function setMode(m){
+  mode = m;
+  tr.classList.toggle('lb', m === 'lb');
+  $('#mode').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+  setOp(op[m]);
+  if(m === 'cam') startCam(); else { stopCam(); $('#note').hidden = true; }
+}
+function openTrace(){
+  show('trace');
+  setLock(false);
+  setCol(colI); paintOv(); fit(); setMode(mode); keepAwake();
+  if(!tipShown){ tipShown = true; const t = $('#tip'); t.hidden = false; t.style.opacity = 1; setTimeout(() => { t.style.opacity = 0; setTimeout(() => t.hidden = true, 450); }, 3800); }
+}
+function closeTrace(){ stopCam(); releaseAwake(); show(fromPhoto ? 'edit' : 'lib'); if(fromPhoto) render($('#pv'), '#111111'); }
+
+function setLock(v){
+  locked = v; tr.classList.toggle('locked', v);
+  $('#bLock').setAttribute('aria-pressed', v);
+  $('#lockTx').textContent = v ? 'Atbloķēt' : 'Bloķēt';
+  $('#shackle').setAttribute('d', v ? 'M8 11V8a4 4 0 0 1 8 0v3' : 'M8 11V8a4 4 0 0 1 7.5-2');
+}
+
+$('#tBack').addEventListener('click', closeTrace);
+$('#mode').addEventListener('click', e => { const b = e.target.closest('button'); if(b) setMode(b.dataset.m); });
+$('#toLb').addEventListener('click', () => setMode('lb'));
+$('#retry').addEventListener('click', () => { stopCam(); startCam(); });
+$('#rOp').addEventListener('input', e => setOp(+e.target.value));
+$('#bLock').addEventListener('click', () => setLock(!locked));
+$('#bFlip').addEventListener('click', () => { T.f *= -1; $('#bFlip').setAttribute('aria-pressed', T.f < 0); applyT(); });
+$('#bGrid').addEventListener('click', () => { const g = $('#gridL'); g.hidden = !g.hidden; $('#bGrid').setAttribute('aria-pressed', !g.hidden); });
+function setCol(i){ colI = i; $('#sw').style.background = COLS[i][1]; $('#colTx').textContent = cur && cur.kind === 'photo' ? 'Foto' : COLS[i][0]; }
+$('#bCol').addEventListener('click', () => { if(!cur || cur.kind === 'photo') return; setCol((colI+1) % COLS.length); paintOv(); });
+$('#bFit').addEventListener('click', () => { if(cur){ fit(); } });
+setCol(0);
+
+/* ---------- Žesti: vilkt, savilkt, pagriezt ---------- */
+const pts = new Map(); let st = null;
+function begin(){
+  const p = [...pts.values()];
+  st = {x:T.x, y:T.y, s:T.s, r:T.r};
+  if(p.length === 1){ st.p = p[0]; }
+  else if(p.length >= 2){
+    st.d = Math.hypot(p[1].x-p[0].x, p[1].y-p[0].y) || 1;
+    st.a = Math.atan2(p[1].y-p[0].y, p[1].x-p[0].x);
+    st.m = {x:(p[0].x+p[1].x)/2, y:(p[0].y+p[1].y)/2};
+  }
+}
+gest.addEventListener('pointerdown', e => { if(locked) return; gest.setPointerCapture(e.pointerId); pts.set(e.pointerId, {x:e.clientX, y:e.clientY}); begin(); });
+gest.addEventListener('pointermove', e => {
+  if(locked || !pts.has(e.pointerId)) return;
+  pts.set(e.pointerId, {x:e.clientX, y:e.clientY});
+  const p = [...pts.values()];
+  if(p.length === 1 && st.p){ T.x = st.x + p[0].x - st.p.x; T.y = st.y + p[0].y - st.p.y; }
+  else if(p.length >= 2 && st.m){
+    const d = Math.hypot(p[1].x-p[0].x, p[1].y-p[0].y) || 1, a = Math.atan2(p[1].y-p[0].y, p[1].x-p[0].x);
+    const m = {x:(p[0].x+p[1].x)/2, y:(p[0].y+p[1].y)/2};
+    const k = d/st.d, da = a - st.a;
+    T.s = Math.max(0.02, st.s*k);
+    let r = st.r + da; r = Math.atan2(Math.sin(r), Math.cos(r)); if(Math.abs(r) < 0.06) r = 0; T.r = r;
+    const vx = st.x - st.m.x, vy = st.y - st.m.y, c = Math.cos(T.r - st.r), s = Math.sin(T.r - st.r);
+    T.x = m.x + (vx*c - vy*s)*k; T.y = m.y + (vx*s + vy*c)*k;
+  }
+  applyT();
+});
+const end = e => { if(pts.delete(e.pointerId)) begin(); };
+gest.addEventListener('pointerup', end); gest.addEventListener('pointercancel', end);
+gest.addEventListener('wheel', e => {
+  if(locked) return; e.preventDefault();
+  const k = Math.exp(-e.deltaY*0.0015), vx = T.x - e.clientX, vy = T.y - e.clientY;
+  T.s *= k; T.x = e.clientX + vx*k; T.y = e.clientY + vy*k; applyT();
+}, {passive:false});
+
+document.addEventListener('visibilitychange', () => {
+  if(tr.hidden) return;
+  if(document.visibilityState === 'visible'){ keepAwake(); if(mode === 'cam') startCam(); }
+  else stopCam();
+});
+}
+</script>
+</body>
+</html>
